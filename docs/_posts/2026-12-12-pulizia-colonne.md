@@ -1,35 +1,51 @@
-Layout
-post
-Title
-Cleaning, part 1: which columns to keep
-Date
-2026-12-12
-Categories
-airbnb
-cleaning
-Lang
-en
-My mentor is an AI (but the code is mine). I work alongside Claude: my idea is that it can be a strong ally for my goal, learning as much as possible by doing. The rules are clear: no ready-made code. I write the Python, run the notebook and share the outputs. I throw out ideas, Claude scales them back and points out things I hadn't seen. In short, it's a senior colleague I can pester endlessly: it never complains, and I'm pretty sure it won't kill me. One more thing: I'm a doubting Thomas. If I don't see it, I don't believe it, so I check everything it suggests.
-Goal
-I chose to analyse Airbnb data to broaden my portfolio with a new topic.
-Source: Airbnb Global Listings on Kaggle, with data collected by Inside Airbnb. License: the original Inside Airbnb data is released under CC BY 4.0.
-The dataset has 282,000 rows and 89 columns: too heavy to handle comfortably on my MacBook. So I split it and work only on the European data.
-The first question was: where do I start? The goal of this phase is to decide which columns to keep.
-What I did
-I loaded the dataset, checked that the data types matched what each column describes, and counted the null values. Five issues came up:
-columns with different names that contain the same data;
-personal data;
-fields with very long text;
-URLs and images;
-almost empty columns.
-URLs and images: dropped. They don't help answer the business questions. Claude prepared the list of the 8 columns for me to paste into the code. Before dropping them I checked: the listing link is always airbnb.com/rooms/ + ID, so nothing is lost.
-Personal data: dropped for privacy.
-Almost empty columns: let the numbers decide. I calculated in Python the percentage of non-null values for each column and set two rules:
-Below 5%, the column goes. Has Availability, License, Square Feet and Host Acceptance Rate are almost empty: any average calculated on them would be unreliable. I was sorry to lose Square Feet, since floor area would have been interesting, but with 3% of the data you can't go far.
-Between 5% and 30%, keep it only if it answers a question. Weekly and Monthly Price only exist when the host offers a discount: Price, 98% complete, is enough for the analysis. Jurisdiction Names is administrative data that answers no question. Neighbourhood Group Cleansed is filled in only for some cities, so it doesn't allow comparisons; Neighbourhood Cleansed, 100% complete, does the same job.
-A mistake I made
-The idea behind the percentage table was good, but as a beginner I didn't know how to build it in Python. I tried with ChatGPT, the code was wrong, and in the end I had Gemini fix it.
-What I learned: Python takes practice. I'm comfortable in SQL, but in Python even a simple table takes more steps. I still need a hand with this part, and that's fine: it's exactly what I want to learn with this project.
-Result
-From 89 to 72 columns.
-A surprise along the way. To see where Neighbourhood Group was filled in, I grouped the data by City. Result: almost 3,000 different "cities", including postcodes, small villages and even names in Korean (파리 is Paris!). Hosts type City by hand. Lesson: never trust a free-text field without checking it. I'll fix it in the location phase.
+---
+layout: post
+title: "Pulizia, parte 1: quali colonne tenere"
+date: 2026-12-12
+categories: [airbnb, pulizia]
+---
+
+> **Il mio mentor è un'AI (ma il codice è mio).**
+> Mi faccio affiancare da Claude: la mia idea è che possa essere un valido alleato per il mio obiettivo, imparare il più possibile lavorando. Le regole sono chiare: niente codice pronto. Io scrivo il Python, lancio il notebook e condivido gli output. Io lancio idee, Claude le ridimensiona e mi fa notare cose che non avevo visto. In poche parole, è un collega senior a cui rompere le p\*\*\*e: non si lamenta mai e sono sicura che non mi ucciderà.
+> Una premessa: sono della scuola di San Tommaso. Se non vedo, non credo, quindi tutto quello che mi suggerisce lo verifico.
+
+## Obiettivo
+
+Ho scelto di analizzare i dati di Airbnb per allargare il mio portfolio a un tema nuovo.
+
+Fonte: [Airbnb Global Listings](https://www.kaggle.com/datasets/joebeachcapital/airbnb) su Kaggle, con dati raccolti da [Inside Airbnb](http://insideairbnb.com/). Licenza: i dati originali di Inside Airbnb sono rilasciati sotto [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+Il dataset ha 282.000 righe e 89 colonne: troppo pesante da gestire comodamente sul mio MacBook. Per questo lo divido e lavoro solo sui dati europei.
+
+La prima domanda è stata: da dove comincio? L'obiettivo di questa fase è decidere quali colonne tenere.
+
+## Cosa ho fatto
+
+Ho caricato il dataset, controllato che i tipi di dato fossero coerenti con il contenuto delle colonne e contato i valori nulli. Sono emersi cinque problemi:
+
+- colonne con nomi diversi che contengono lo stesso dato;
+- dati personali;
+- campi con testo molto lungo;
+- URL e immagini;
+- colonne quasi vuote.
+
+**URL e immagini: eliminati.** Non servono alle domande di business. Claude mi ha preparato la lista delle 8 colonne da incollare nel codice. Prima di eliminarle ho verificato: il link all'annuncio è sempre `airbnb.com/rooms/` + ID, quindi non perdo nulla.
+
+**Dati personali: eliminati** per privacy.
+
+**Colonne quasi vuote: decido con i numeri.** Ho calcolato in Python la percentuale di valori presenti per ogni colonna e ho fissato due regole:
+
+- **sotto il 5% si elimina.** Has Availability, License, Square Feet e Host Acceptance Rate sono quasi vuote: qualsiasi media calcolata su di loro sarebbe inaffidabile. Mi è dispiaciuto per Square Feet, i metri quadri sarebbero stati interessanti, ma con il 3% dei dati non si va lontano.
+- **Fra il 5% e il 30% si tiene solo se serve alle domande.** Weekly e Monthly Price esistono solo quando l'host offre sconti: per l'analisi basta Price, presente al 98%. Jurisdiction Names è un dato amministrativo che non risponde a nessuna domanda. Neighbourhood Group Cleansed è compilata solo in alcune città, quindi non permette confronti; Neighbourhood Cleansed, presente al 100%, fa lo stesso lavoro.
+
+## Un errore incontrato
+
+L'idea della tabella delle percentuali era buona, ma da principiante non sapevo come costruirla in Python. Ho provato con ChatGPT, il codice era sbagliato e alla fine l'ho fatto correggere da Gemini.
+
+**Cosa ho imparato: Python va allenato.** In SQL mi muovo bene, ma in Python mettere insieme anche una tabella semplice richiede più passaggi. Su questa parte ho ancora bisogno di una mano, e va bene così: è proprio quello che voglio imparare con questo progetto.
+
+## Risultato
+
+Da 89 a 72 colonne.
+
+**Una sorpresa lungo la strada.** Per capire dove fosse compilata Neighbourhood Group ho raggruppato i dati per City. Risultato: quasi 3.000 "città" diverse, fra CAP, paesini e perfino nomi in coreano (파리 è Parigi!). City la scrivono gli host a mano. Lezione: mai fidarsi di un campo libero senza controllarlo. La sistemerò nella fase dedicata alle location.
